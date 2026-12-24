@@ -80,14 +80,45 @@ for name, info in models.items():
 comp_df = pd.DataFrame(rows)
 st.dataframe(comp_df, use_container_width=True, hide_index=True)
 
-# Highlight the practical Precision vs. Recall trade-off
+# Highlight the practical Precision vs. Recall trade-off using exact confusion matrix counts
 if "Logistic Regression" in models and "Random Forest" in models:
     lr_m = models["Logistic Regression"]["metrics"]
     rf_m = models["Random Forest"]["metrics"]
-    st.caption(
-        f"Trade-off note: **Random Forest** achieved slightly higher ROC-AUC ({rf_m['roc_auc']:.4f} vs. {lr_m['roc_auc']:.4f}) "
-        f"and Precision ({rf_m['precision']:.4f} vs. {lr_m['precision']:.4f}), while **Logistic Regression** achieved "
-        f"higher Recall ({lr_m['recall']:.4f} vs. {rf_m['recall']:.4f}) and F1 ({lr_m['f1']:.4f} vs. {rf_m['f1']:.4f})."
+    lr_cm = models["Logistic Regression"]["confusion_matrix"]
+    rf_cm = models["Random Forest"]["confusion_matrix"]
+    st.markdown("#### Logistic Regression vs. Random Forest — Interview-Ready Summary")
+    t1, t2 = st.columns(2)
+    with t1:
+        st.markdown(
+            f"""
+            <div class="cs-card">
+                <span class="cs-badge cs-badge-blue">Linear Baseline</span>
+                <h3 style="margin-top:0.5rem;">Logistic Regression</h3>
+                <p>Learns a straight-line weighted sum of features after scaling. Fast, transparent, and easy to explain directionally (positive weight = higher churn odds).</p>
+                <p><strong>Confusion Matrix (374 actual churners):</strong> Caught <strong>{lr_cm[1][1]}</strong> churners (Recall {lr_m['recall']:.1%}), missed <strong>{lr_cm[1][0]}</strong>, and raised <strong>{lr_cm[0][1]}</strong> false alarms (Precision {lr_m['precision']:.1%}).</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with t2:
+        st.markdown(
+            f"""
+            <div class="cs-card">
+                <span class="cs-badge cs-badge-teal">Selected Model ★</span>
+                <h3 style="margin-top:0.5rem;">Random Forest</h3>
+                <p>Averages 200 decision trees (max depth 10, min leaf 5) to capture non-linear combinations such as short tenure + month-to-month contracts.</p>
+                <p><strong>Confusion Matrix (374 actual churners):</strong> Caught <strong>{rf_cm[1][1]}</strong> churners (Recall {rf_m['recall']:.1%}), missed <strong>{rf_cm[1][0]}</strong>, and raised <strong>{rf_cm[0][1]}</strong> false alarms (Precision {rf_m['precision']:.1%}).</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    render_note(
+        f"<strong>Precision–Recall trade-off in practice:</strong> "
+        f"Random Forest raises fewer false alarms (Precision <strong>{rf_m['precision']:.4f}</strong> vs. {lr_m['precision']:.4f}) "
+        f"and ranks churners slightly better overall (ROC-AUC <strong>{rf_m['roc_auc']:.4f}</strong> vs. {lr_m['roc_auc']:.4f}), "
+        f"so it is selected as the default model. However, Logistic Regression catches <strong>{lr_cm[1][1] - rf_cm[1][1]} more</strong> "
+        f"actual churners (Recall <strong>{lr_m['recall']:.4f}</strong> vs. {rf_m['recall']:.4f}, F1 <strong>{lr_m['f1']:.4f}</strong> vs. {rf_m['f1']:.4f}). "
+        f"A retention team with cheap outreach (e.g., an email) may prefer higher Recall; a team offering expensive discounts may prefer higher Precision."
     )
 
 # ROC curve comparison
@@ -118,6 +149,7 @@ with right:
 
 # Feature Drivers
 if info.get("top_features"):
+    st.markdown("### Feature Importance & Key Drivers")
     st.plotly_chart(chart_feature_drivers(info["top_features"], chosen), use_container_width=True)
     if chosen == "Logistic Regression":
         st.caption(
@@ -128,6 +160,18 @@ if info.get("top_features"):
         st.caption(
             "Bars show Gini feature importance inside Random Forest (which features reduced impurity most across trees). "
             "Note: importance reflects predictive usefulness, not causation."
+        )
+
+    with st.expander("View Feature Importance Table (Top 10)"):
+        drv_tbl = pd.DataFrame(info["top_features"][:10])
+        drv_tbl = drv_tbl[["feature", "importance", "direction"]].copy()
+        drv_tbl["importance"] = drv_tbl["importance"].round(4)
+        drv_tbl.columns = ["Feature", "Importance / |Coefficient|", "Signal Type"]
+        st.dataframe(drv_tbl, use_container_width=True, hide_index=True)
+        st.caption(
+            "Plain-English takeaway: How long a customer has stayed (**tenure**), what they pay (**TotalCharges** / "
+            "**MonthlyCharges**), contract flexibility (**Month-to-month** vs. **Two year**), and internet/security "
+            "options (**Fiber optic**, **OnlineSecurity**, **TechSupport**, **Electronic check**) carry the strongest predictive signal."
         )
 
 render_footer_disclaimer()
