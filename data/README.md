@@ -6,6 +6,19 @@ This project uses the public **IBM Telco Customer Churn** dataset as its default
 
 - Official repository: https://github.com/IBM/telco-customer-churn-on-icp4d
 - Direct CSV URL: `https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv`
+- Repository license: **Apache License 2.0**
+
+## Download on Windows (PowerShell)
+
+```powershell
+curl.exe -fsSL -o data/Telco-Customer-Churn.csv "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
+```
+
+Verify the raw dataset using the inspection script:
+
+```powershell
+python src/inspect_data.py
+```
 
 ## Why is the CSV ignored by Git?
 
