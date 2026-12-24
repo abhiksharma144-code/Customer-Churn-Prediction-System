@@ -1,0 +1,16 @@
+# Core web dashboard
+streamlit>=1.38,<2.0
+
+# Data handling and numerical computing
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+
+# Interactive visualizations
+plotly>=5.22,<7.0
+
+# Machine Learning and model serialization
+scikit-learn>=1.5,<2.0
+joblib>=1.4,<2.0
+
+# Testing
+pytest>=8.0,<9.0
