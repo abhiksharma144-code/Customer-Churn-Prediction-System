@@ -1,64 +1,124 @@
 # ChurnSense — Customer Retention Intelligence
 
-> *Understand churn. Identify risk. Make better retention decisions.*
+> **Understand churn. Identify risk. Make better retention decisions.**
 
-**ChurnSense** is an end-to-end Data Science & Machine Learning web application built with **Python, Pandas, Scikit-learn, Plotly, and Streamlit**. It analyzes historical telecom customer churn, compares classification models without data leakage, and provides single-customer and batch CSV churn-risk predictions.
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.69-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-6.9-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2DD4BF.svg)](LICENSE)
 
-> **Educational & Portfolio Use Only:** ChurnSense uses the public historical **IBM Telco Customer Churn** sample dataset. Predictions are probabilistic estimates (not guarantees), and observed correlations do not prove causation.
+**ChurnSense** is an end-to-end **Data Science & Machine Learning web application** that analyzes historical telecom customer churn, compares classification models using a leakage-free Scikit-learn pipeline, and delivers single-customer and batch CSV churn-risk predictions through a modern dark-navy analytics dashboard.
 
----
-
-## Problem Statement & Business Use Case
-
-Acquiring new customers typically costs more than keeping existing ones. A customer-retention team needs a clear, practical tool to:
-- Monitor observed churn rates across customer segments.
-- Explore which contracts, tenure ranges, services, and billing methods show higher historical churn.
-- Estimate churn risk for individual customers or uploaded customer lists.
-- Prioritize friendly, transparent retention outreach based on data rather than guesswork.
+> **Disclaimer:** Built for **educational and portfolio demonstration** using the public **IBM Telco Customer Churn** sample dataset. Predictions are probabilistic estimates (not guarantees), and observed correlations do **not** prove causation.
 
 ---
 
-## Dataset Source & License
+## Dashboard Screenshots
 
-- **Dataset:** Public IBM Telco Customer Churn CSV (`7,043` rows × `21` columns)
-- **Official Repository:** https://github.com/IBM/telco-customer-churn-on-icp4d
-- **Direct CSV URL:** `https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv`
-- **Repository License:** Apache License 2.0
-- **Note:** `data/*.csv` is excluded via `.gitignore`. Download it locally using the command below (also documented in [data/README.md](data/README.md)).
+*All screenshots below are captured directly from the locally running ChurnSense application.*
 
-**Observed dataset facts (verified by `src/inspect_data.py`):**
-- `7,043` rows, `21` columns, `0` duplicate rows, `0` duplicate `customerID`s.
-- Target (`Churn`): `No` = **5,174 (73.46%)**, `Yes` = **1,869 (26.54%)**.
-- `TotalCharges` contained **11 blank string rows** (all with `tenure = 0`), converted cleanly to `NaN` and imputed inside the ML pipeline using the training-set median.
+| Home Dashboard | Overview & Dynamic KPIs |
+| :---: | :---: |
+| ![ChurnSense Home](assets/screenshots/home.png) | ![ChurnSense Overview](assets/screenshots/overview.png) |
+
+| Exploratory Data Analysis (EDA) | Model Performance & Diagnostics |
+| :---: | :---: |
+| ![ChurnSense EDA](assets/screenshots/eda.png) | ![ChurnSense Model Performance](assets/screenshots/model_performance.png) |
+
+**Predict Churn (Single Customer & Batch CSV Scoring)**
+
+![ChurnSense Predict Churn](assets/screenshots/predict_churn.png)
 
 ---
 
-## Features
+## Problem Statement & Business Impact
 
-- **Home (`app.py`)** — Live dataset/model status badges, key metrics, and navigation guide.
-- **1. Overview** — Dynamic KPI cards (Total Customers, Churned, Churn Rate, Retained, Avg Monthly Charges) + auto-generated plain-language summary responding to sidebar filters.
-- **2. Exploratory Data Analysis (EDA)** — 9 interactive Plotly charts:
-  - Churn vs. retained counts
-  - Churn rate by contract type, tenure group, internet service, and payment method
-  - Monthly charges & tenure distributions
-  - Monthly charges vs. churn box plot
-  - Numeric feature correlation heatmap
-- **3. Customer Explorer** — Search by `customerID`, filter by contract/tenure/service/churn, and export the filtered table as CSV.
-- **4. Model Performance** — Side-by-side comparison of **Logistic Regression** and **Random Forest** with Accuracy, Precision, Recall, F1-score, ROC-AUC, Confusion Matrix, ROC Curves, Classification Report, and Top Feature Drivers.
-- **5. Predict Churn** — Single-customer form with gauge chart, configurable Low/Medium/High risk thresholds, model switcher, plain-language factor explanations, plus **Batch CSV upload**, validation, scoring, template download, and downloadable predictions CSV.
-- **6. Insights & Retention Ideas** — Data-supported observations paired with general, clearly labeled retention suggestions.
+Acquiring a new subscription customer typically costs more than retaining an existing one. Retention teams need a clear, data-backed workflow to:
+1. Measure observed churn rates across contracts, tenure groups, services, and payment methods.
+2. Identify segments with higher historical churn without relying on guesswork.
+3. Score individual accounts or uploaded customer lists with estimated churn probabilities.
+4. Translate model metrics (Precision vs. Recall) into practical outreach decisions.
+
+---
+
+## Core Features
+
+| Page | Highlights |
+|---|---|
+| **Home (`app.py`)** | Live dataset/model readiness badges, headline KPIs, and navigation guide |
+| **1. Overview** | 5 dynamic KPI cards + auto-generated plain-language summary responding live to sidebar filters |
+| **2. EDA** | 9 interactive Plotly charts (churn balance, contract, tenure group, internet service, payment method, monthly charges & tenure histograms, charges box plot, correlation heatmap) with correlation ≠ causation guidance |
+| **3. Customer Explorer** | Filterable customer table, `customerID` search, column toggle, and CSV export |
+| **4. Model Performance** | Logistic Regression vs. Random Forest comparison, plain-English metric glossary, exact confusion-matrix trade-off cards, overlaid ROC curves, classification reports, and Top-10 feature importance table & chart |
+| **5. Predict Churn** | Single-customer form + probability gauge + factor breakdown + model switcher + configurable Low/Medium/High risk thresholds + Batch CSV upload (10 MB limit, schema validation, missing-value warnings, sample template & downloadable results) |
+| **6. Insights** | Data-supported observations paired with general, clearly labeled retention suggestions |
+
+---
+
+## Machine Learning Methodology & Evaluation
+
+### Data Preparation (Zero Data Leakage)
+- **Dataset:** Public IBM Telco Customer Churn (`7,043` rows × `21` columns, `0` duplicate rows/IDs).
+- **Target (`Churn`):** `No` = **5,174 (73.46%)**, `Yes` = **1,869 (26.54%)** — moderately imbalanced.
+- **Data cleaning:** Excluded `customerID` from features; converted `TotalCharges` safely with `pd.to_numeric(..., errors="coerce")`, turning **11 blank string rows** (all with `tenure = 0`) into `NaN`.
+- **Train/Test split:** Stratified **80 / 20** split (`5,634` train / `1,409` test, `random_state=42`) so both splits preserve the **26.54%** churn rate.
+- **Pipeline:** All transformations live inside a Scikit-learn `ColumnTransformer` + `Pipeline` fitted **only on the training split**:
+  - Numeric (`SeniorCitizen`, `tenure`, `MonthlyCharges`, `TotalCharges`): `SimpleImputer(strategy="median")` + `StandardScaler()` (for Logistic Regression only).
+  - Categorical (15 features): `SimpleImputer(strategy="most_frequent")` + `OneHotEncoder(handle_unknown="ignore")`.
+
+### Actual Held-Out Test Results (`1,409` customers, `random_state=42`)
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| **Logistic Regression** *(linear baseline)* | 0.8055 | 0.6572 | **0.5588** | **0.6040** | 0.8419 |
+| **Random Forest** *(selected)* | 0.8041 | **0.6690** | 0.5187 | 0.5843 | **0.8428** |
+
+**Exact Confusion Matrix Breakdown (out of `1,035` retained and `374` churned test customers):**
+
+| Model | True Negatives (Retained ✓) | False Positives (False Alarms) | False Negatives (Missed Churners) | True Positives (Churners Caught ✓) |
+|---|---:|---:|---:|---:|
+| **Logistic Regression** | 926 | 109 | 165 | **209** |
+| **Random Forest** *(Selected)* | **939** | **96** | 180 | 194 |
+
+### Logistic Regression vs. Random Forest (Simple English)
+- **Logistic Regression** learns one weighted score per feature (after scaling) and maps it to a probability. It is fast, transparent, and lets ChurnSense show exact **per-customer directional contributions** (positive pushes toward churn; negative pushes toward staying).
+- **Random Forest** averages **200 decision trees** (`max_depth=10`, `min_samples_leaf=5`). It naturally captures **non-linear interactions** (for example, short tenure combined with a month-to-month contract and no tech support) without requiring feature scaling.
+
+### Why ROC-AUC Was Used for Model Selection
+Because **73.46%** of customers did *not* churn, a lazy model that predicts "No" for everyone would still score **73.46% accuracy** while catching zero churners. Therefore, accuracy alone is misleading. **ROC-AUC** measures how reliably a model ranks actual churners higher than retained customers across *all* probability thresholds (`0.50` = random guessing, `1.00` = perfect ranking), making it a fair threshold-independent criterion (with **F1-score** as the tie-breaker).
+
+### The Precision–Recall Trade-off
+- **Random Forest** achieves higher **Precision** (`0.6690` vs. `0.6572`) and fewer false alarms (`96` vs. `109`), which helps when retention offers are **expensive** (e.g., large bill credits).
+- **Logistic Regression** achieves higher **Recall** (`0.5588` vs. `0.5187`) and catches **15 more actual churners** (`209` vs. `194`), which is preferable when outreach is **low-cost** (e.g., a friendly check-in email).
+- On the **Predict Churn** page, users can switch between both models and adjust the Low / Medium / High risk thresholds live.
+
+### Top Predictive Features (Importance & Drivers)
+Both models consistently highlight tenure, billing totals/charges, contract flexibility, and internet/support services:
+
+| Rank | Random Forest (Gini Importance) | Logistic Regression (Largest `\|Coefficient\|`) |
+|---:|---|---|
+| 1 | `tenure` (`0.1543`) | `tenure` (`-1.2413`, lowers risk) |
+| 2 | `TotalCharges` (`0.1146`) | `Contract = Two year` (`-0.7723`, lowers risk) |
+| 3 | `Contract = Month-to-month` (`0.1067`) | `InternetService = DSL` (`-0.6524`, lowers risk) |
+| 4 | `MonthlyCharges` (`0.0711`) | `InternetService = Fiber optic` (`+0.6400`, raises risk) |
+| 5 | `OnlineSecurity = No` (`0.0629`) | `MonthlyCharges` (`-0.5964`, lowers risk) |
+| 6 | `InternetService = Fiber optic` (`0.0579`) | `Contract = Month-to-month` (`+0.5793`, raises risk) |
+| 7 | `TechSupport = No` (`0.0488`) | `TotalCharges` (`+0.5167`, raises risk) |
+| 8 | `PaymentMethod = Electronic check` (`0.0432`) | `PaperlessBilling = No` (`-0.3433`, lowers risk) |
+
+*Note: Feature importance reflects predictive usefulness inside each model—it does not prove that changing a feature causes a customer to stay.*
 
 ---
 
 ## Technology Stack
 
-- **Python 3.11**
-- **Streamlit** — Web dashboard & multipage UI
-- **Pandas & NumPy** — Data loading, cleaning, and calculations
-- **Plotly** — Interactive visualizations
-- **Scikit-learn** — `Pipeline`, `ColumnTransformer`, imputation, scaling, encoding, models, and metrics
-- **Joblib** — Saving and loading fitted pipelines
-- **Pytest** — Unit testing
+- **Language:** Python 3.11
+- **Web App & UI:** Streamlit, custom dark-navy CSS (`.streamlit/config.toml` + `assets/styles.css`)
+- **Data & Math:** Pandas, NumPy
+- **Visualization:** Plotly Express & Plotly Graph Objects
+- **Machine Learning:** Scikit-learn (`Pipeline`, `ColumnTransformer`, `SimpleImputer`, `StandardScaler`, `OneHotEncoder`, `LogisticRegression`, `RandomForestClassifier`), Joblib
+- **Quality & Testing:** Pytest (`9` automated unit tests), Git
 
 ---
 
@@ -66,9 +126,8 @@ Acquiring new customers typically costs more than keeping existing ones. A custo
 
 ```text
 Customer Churn Prediction System/
-├── .streamlit/
-│   └── config.toml            # Dark navy theme & 10 MB upload limit
-├── app.py                     # Home page entry point
+├── .streamlit/config.toml        # Dark navy theme & 10 MB upload limit
+├── app.py                        # Home dashboard entry point
 ├── pages/
 │   ├── 1_Overview.py
 │   ├── 2_EDA.py
@@ -77,21 +136,20 @@ Customer Churn Prediction System/
 │   ├── 5_Predict_Churn.py
 │   └── 6_Insights.py
 ├── src/
-│   ├── data_loader.py         # Loading, cleaning & upload validation
-│   ├── eda.py                 # KPI, insight & Plotly chart helpers
-│   ├── evaluate.py            # Metrics, ROC, confusion matrix & drivers
-│   ├── inspect_data.py        # Raw CSV quality inspection script
-│   ├── predict.py             # Single & batch prediction helpers
-│   ├── preprocessing.py       # ColumnTransformer & stratified split
-│   ├── train.py               # Model training, comparison & Joblib export
-│   ├── ui.py                  # Shared CSS, sidebar filters & KPI cards
-│   └── utils.py               # Paths, schema, colors & risk thresholds
-├── data/
-│   └── README.md              # Dataset source & download instructions
-├── models/
-│   └── .gitkeep               # Trained .joblib & metadata saved here
+│   ├── data_loader.py            # CSV loading, cleaning & upload validation
+│   ├── eda.py                    # KPIs, insights & 9 Plotly chart builders
+│   ├── evaluate.py               # Metrics, ROC, confusion matrix & feature drivers
+│   ├── inspect_data.py           # Raw dataset schema & quality checker
+│   ├── predict.py                # Single & batch scoring + explanations
+│   ├── preprocessing.py          # ColumnTransformer & stratified split
+│   ├── train.py                  # Training, comparison & Joblib artifact export
+│   ├── ui.py                     # Shared styling, cached loaders & filters
+│   └── utils.py                  # Paths, schema, colors & risk helpers
 ├── assets/
-│   └── styles.css             # Custom dark-navy SaaS dashboard styling
+│   ├── styles.css                # Custom SaaS styling
+│   └── screenshots/              # Real screenshots from the running app
+├── data/README.md                # IBM dataset source & download instructions
+├── models/.gitkeep               # Trained .joblib & metadata generated here
 ├── tests/
 │   ├── test_preprocessing.py
 │   └── test_predictions.py
@@ -102,95 +160,81 @@ Customer Churn Prediction System/
 
 ---
 
-## Windows Setup & Run Instructions
-
-Open **PowerShell** inside the project folder:
+## Local Setup & Quick Start (Windows PowerShell)
 
 ```powershell
-# 1. Create and activate the virtual environment
+# 1. Clone the repository and enter the folder
+git clone <your-repo-url>
+cd "Customer Churn Prediction System"
+
+# 2. Create and activate a Python 3.11 virtual environment
 py -3.11 -m venv .venv
 .venv\Scripts\activate
 
-# 2. Upgrade pip and install dependencies
+# 3. Install dependencies
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 
-# 3. Download the IBM Telco Customer Churn dataset
+# 4. Download the public IBM Telco Customer Churn CSV (Apache 2.0)
 curl.exe -fsSL -o data/Telco-Customer-Churn.csv "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
 
-# 4. (Optional) Inspect the raw dataset
+# 5. (Optional) Inspect raw dataset quality
 python src/inspect_data.py
 
-# 5. Train and evaluate the ML models
+# 6. Train and evaluate both models (generates models/*.joblib & model_metadata.json)
 python -m src.train
 
-# 6. Run unit tests
-pytest
+# 7. Run automated tests
+pytest -v
 
-# 7. Launch ChurnSense
+# 8. Launch ChurnSense
 streamlit run app.py
 ```
 
 ---
 
-## Data Preprocessing & Model Training Approach
+## Dataset Source & License
 
-- `customerID` is excluded from model features.
-- `TotalCharges` is converted safely via `pd.to_numeric(..., errors="coerce")` so blank strings become `NaN`.
-- Stratified **80/20** train/test split (`5,634` train / `1,409` test, `random_state=42`).
-- Preprocessing runs inside a Scikit-learn `ColumnTransformer` + `Pipeline` fitted **only on training data** (prevents data leakage):
-  - Numeric features (`SeniorCitizen`, `tenure`, `MonthlyCharges`, `TotalCharges`): `SimpleImputer(strategy="median")` + `StandardScaler()` (for Logistic Regression only).
-  - Categorical features (15 columns): `SimpleImputer(strategy="most_frequent")` + `OneHotEncoder(handle_unknown="ignore")`.
-- **Selection criterion:** Highest held-out **ROC-AUC** (tie-breaker: **F1-score**), because the dataset is imbalanced (~26.5% churn).
+- **Repository:** https://github.com/IBM/telco-customer-churn-on-icp4d
+- **Direct CSV URL:** `https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv`
+- **License:** Apache License 2.0
+- Local CSVs (`data/*.csv`) and generated model artifacts (`models/*.joblib`, `models/*.json`) are excluded from Git via `.gitignore`.
 
 ---
 
-## Measured Model Evaluation Results (Held-Out Test Set)
+## Deployment Guide — Streamlit Community Cloud
 
-Actual output from running `python -m src.train` (`5,634` train / `1,409` test, `random_state=42`):
+> **Deployment status:** Ready to deploy (**not yet deployed**). Follow the steps below once pushed to GitHub.
 
-| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| **Logistic Regression** (baseline) | 0.8055 | 0.6572 | **0.5588** | **0.6040** | 0.8419 |
-| **Random Forest** *(Selected)* | 0.8041 | **0.6690** | 0.5187 | 0.5843 | **0.8428** |
-
-**Key trade-off:** Random Forest achieved slightly higher **ROC-AUC** (`0.8428` vs. `0.8419`) and **Precision** (`0.6690` vs. `0.6572`), while Logistic Regression achieved higher **Recall** (`0.5588` vs. `0.5187`) and **F1-score** (`0.6040` vs. `0.5843`). Users can switch between both models on the **Predict Churn** page.
-
----
-
-## Screenshots
-
-*Screenshots of the running dashboard will be added here after capturing them from your local browser.*
-
----
-
-## Deploying to Streamlit Community Cloud
-
-1. Push this repository to GitHub (excluding `.venv/` and `data/*.csv`).
-2. Note: On Streamlit Community Cloud, make sure the app either downloads the public dataset on startup or includes a permitted copy and runs `python -m src.train` during setup (or commits small trained `.joblib` artifacts if preferred).
-3. In Streamlit Community Cloud, select your repository, set main file path to `app.py`, and deploy.
+1. Push this repository to GitHub (confirm `.venv/`, `data/*.csv`, and any secrets are ignored).
+2. Because `data/*.csv` and `models/*.joblib` are `.gitignore`d by default, before deploying on Streamlit Community Cloud choose **one** approach:
+   - **Option A (Recommended):** Add a small setup step on app startup that downloads the public Apache-2.0 CSV into `data/` (if missing) and runs `train_and_save_models()` (if `models/` artifacts are missing — training takes ~1 second).
+   - **Option B:** Force-add only the small `models/*.joblib` and `models/model_metadata.json` artifacts so the app starts instantly without retraining.
+3. Visit [share.streamlit.io](https://share.streamlit.io), sign in with GitHub, and click **New app**.
+4. Select your repository, branch `main`, and main file path `app.py`.
+5. Click **Deploy** and verify all 6 pages load, including single and batch CSV predictions.
 
 ---
 
 ## Limitations & Responsible Use
 
-- Historical sample data only; not live company data.
-- Correlations and feature importances do **not** prove causation.
-- Model outputs are probabilistic estimates and should support—never replace—human judgment.
-- Do not use this educational demo to make automated high-stakes decisions affecting real customers.
+- Uses a single historical sample dataset (`7,043` rows), not live production telecom data.
+- Correlations and feature importances describe **associations**, not causation.
+- Missing behavioral signals (support ticket text, network outages, competitor pricing) limit how far accuracy can climb.
+- Model outputs are probabilistic estimates and must not replace human judgment for decisions affecting real customers.
 
 ## Future Improvements
 
-- Add threshold-tuning analysis (Precision–Recall curve) using cross-validation on the training set only.
-- Add SHAP explanations for tree-based models.
-- Support saving and comparing multiple uploaded dataset snapshots.
-- Add GitHub Actions CI to run `pytest` automatically on every push.
+- Tune decision thresholds using training-set cross-validation and Precision–Recall curves.
+- Add SHAP explanations for per-customer tree-model attribution.
+- Add a lightweight third model (e.g., Gradient Boosting) to test whether ROC-AUC improves further.
+- Add GitHub Actions CI to automatically run `pytest` on every push.
 
 ---
 
-## Resume-Ready Description
+## Resume-Ready Bullet Points
 
 **Customer Churn Prediction System (ChurnSense) | Python, Pandas, Scikit-learn, Streamlit, Plotly**
-- Developed an interactive multipage dashboard to analyze telecom customer churn patterns across 7,043 records with dynamic KPIs, filters, and 9 Plotly visualizations.
-- Built a reproducible, leakage-free Scikit-learn preprocessing pipeline and compared Logistic Regression (ROC-AUC 0.8419, F1 0.6040) against Random Forest (ROC-AUC 0.8428, Precision 0.6690) on a stratified held-out test set.
-- Implemented single-customer and batch CSV churn-prediction workflows with schema validation, configurable risk thresholds, factor explanations, and downloadable CSV results, verified with Pytest unit tests.
+- Built an end-to-end multipage churn analytics dashboard over **7,043** IBM Telco records featuring dynamic KPIs, filterable customer exploration, and **9** interactive Plotly visualizations.
+- Engineered a leakage-free Scikit-learn `ColumnTransformer` pipeline and evaluated **Logistic Regression** (ROC-AUC `0.8419`, F1 `0.6040`, Recall `0.5588`) vs. **Random Forest** (ROC-AUC `0.8428`, Precision `0.6690`) on a stratified 80/20 test set.
+- Implemented single-customer and batch CSV prediction workflows with schema validation, configurable risk thresholds, factor-level explanations, and downloadable CSV outputs, backed by **9** passing Pytest unit tests.
