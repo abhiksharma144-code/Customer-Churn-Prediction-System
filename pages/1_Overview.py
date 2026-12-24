@@ -53,7 +53,10 @@ st.markdown("### Automatic Summary")
 summary_lines = generate_overview_summary(filtered)
 st.markdown(
     '<div class="cs-card">'
-    + "".join(f"<p>• {line.replace('**', '').replace(chr(92) + '$', '$')}</p>" for line in summary_lines)
+    + "".join(
+        f'<div class="cs-summary-row">{line.replace("**", "").replace(chr(92) + "$", "$")}</div>'
+        for line in summary_lines
+    )
     + "</div>",
     unsafe_allow_html=True,
 )

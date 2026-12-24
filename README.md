@@ -8,7 +8,7 @@
 [![Plotly](https://img.shields.io/badge/Plotly-6.9-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2DD4BF.svg)](LICENSE)
 
-**ChurnSense** is an end-to-end **Data Science & Machine Learning web application** that analyzes historical telecom customer churn, compares classification models using a leakage-free Scikit-learn pipeline, and delivers single-customer and batch CSV churn-risk predictions through a modern dark-navy analytics dashboard.
+**ChurnSense** is an end-to-end **Data Science & Machine Learning web application** that analyzes historical telecom customer churn, compares classification models using a leakage-free Scikit-learn pipeline, and delivers single-customer and batch CSV churn-risk predictions through a clean, Stripe/Tremor-inspired light executive analytics dashboard.
 
 > **Disclaimer:** Built for **educational and portfolio demonstration** using the public **IBM Telco Customer Churn** sample dataset. Predictions are probabilistic estimates (not guarantees), and observed correlations do **not** prove causation.
 
@@ -114,7 +114,7 @@ Both models consistently highlight tenure, billing totals/charges, contract flex
 ## Technology Stack
 
 - **Language:** Python 3.11
-- **Web App & UI:** Streamlit, custom dark-navy CSS (`.streamlit/config.toml` + `assets/styles.css`)
+- **Web App & UI:** Streamlit (`st.navigation`), custom light executive CSS (`.streamlit/config.toml` + `assets/styles.css`)
 - **Data & Math:** Pandas, NumPy
 - **Visualization:** Plotly Express & Plotly Graph Objects
 - **Machine Learning:** Scikit-learn (`Pipeline`, `ColumnTransformer`, `SimpleImputer`, `StandardScaler`, `OneHotEncoder`, `LogisticRegression`, `RandomForestClassifier`), Joblib
@@ -126,7 +126,7 @@ Both models consistently highlight tenure, billing totals/charges, contract flex
 
 ```text
 Customer Churn Prediction System/
-├── .streamlit/config.toml        # Dark navy theme & 10 MB upload limit
+├── .streamlit/config.toml        # Light executive theme & 10 MB upload limit
 ├── app.py                        # Home dashboard entry point
 ├── pages/
 │   ├── 1_Overview.py

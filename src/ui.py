@@ -1,4 +1,4 @@
-"""Shared Streamlit UI helpers: styling, cached loaders, sidebar, and KPI cards."""
+"""Shared Streamlit UI helpers: Stripe/Tremor light styling, loaders, sidebar, KPI cards."""
 
 import json
 import joblib
@@ -16,40 +16,49 @@ from src.utils import (
 )
 
 
-def setup_page(title: str, icon: str = "📊") -> None:
-    """Apply consistent page config, CSS theme, and sidebar header."""
-    st.set_page_config(
-        page_title=f"{title} | ChurnSense",
-        page_icon=icon,
-        layout="wide",
-        initial_sidebar_state="expanded",
-    )
+def inject_theme() -> None:
+    """Load the shared light executive stylesheet."""
     css_path = ASSETS_DIR / "styles.css"
     if css_path.exists():
         st.markdown(f"<style>{css_path.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
+
+def setup_page(title: str, icon: str = "") -> None:
+    """Apply CSS and sidebar header cleanly (safe under st.navigation)."""
+    # Only call set_page_config if not already called by app.py router
+    if not st.session_state.get("_cs_page_config_done", False):
+        try:
+            st.set_page_config(
+                page_title=f"{title} | ChurnSense",
+                page_icon=":material/analytics:",
+                layout="wide",
+                initial_sidebar_state="expanded",
+            )
+        except st.errors.StreamlitAPIException:
+            pass
+    inject_theme()
+
+
+def render_sidebar_brand() -> None:
+    """Render the clean ChurnSense wordmark at the top of the sidebar."""
     with st.sidebar:
         st.markdown(
             """
-            <div style="padding: 0.25rem 0 0.75rem 0;">
-                <div style="font-size: 1.25rem; font-weight: 700; color: #E6EDF7;">
-                    Churn<span style="color:#2DD4BF;">Sense</span>
-                </div>
-                <div style="font-size: 0.78rem; color: #93A4BE;">
-                    Customer Retention Intelligence
-                </div>
+            <div class="cs-brand">
+                <div class="cs-brand-name">ChurnSense</div>
+                <div class="cs-brand-sub">Customer Retention Analytics</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        st.divider()
 
 
-def render_hero(title: str, subtitle: str) -> None:
-    """Render a consistent header block across all pages."""
+def render_hero(title: str, subtitle: str, eyebrow: str = "ChurnSense") -> None:
+    """Render a quiet, typographic Stripe/Tremor-style page header."""
     st.markdown(
         f"""
-        <div class="cs-hero">
+        <div class="cs-header">
+            <div class="cs-eyebrow">{eyebrow}</div>
             <h1>{title}</h1>
             <p>{subtitle}</p>
         </div>
@@ -58,14 +67,33 @@ def render_hero(title: str, subtitle: str) -> None:
     )
 
 
-def render_kpi_card(label: str, value: str, subtext: str = "", value_color: str = "#E6EDF7") -> None:
-    """Render a styled KPI metric card."""
+def render_kpi_card(
+    label: str,
+    value: str,
+    subtext: str = "",
+    value_color: str = "#111827",
+    tone: str = "neutral",
+) -> None:
+    """Render a clean hairline KPI card with tabular numerals.
+
+    Colors are restrained to dark ink on values, with semantic tint strictly
+    applied to subtext when helpful (alert / good / warn).
+    """
+    # Map legacy bright dark-mode hex colors gracefully to restrained light tones
+    tone_class = ""
+    if tone == "alert" or value_color in ("#F87171", "#B91C1C"):
+        tone_class = "cs-kpi-sub-alert"
+    elif tone == "good" or value_color in ("#34D399", "#047857"):
+        tone_class = "cs-kpi-sub-good"
+    elif tone == "warn" or value_color in ("#FBBF24", "#B45309"):
+        tone_class = "cs-kpi-sub-warn"
+
     st.markdown(
         f"""
         <div class="cs-kpi">
             <div class="cs-kpi-label">{label}</div>
-            <div class="cs-kpi-value" style="color: {value_color};">{value}</div>
-            <div class="cs-kpi-sub">{subtext}</div>
+            <div class="cs-kpi-value">{value}</div>
+            <div class="cs-kpi-sub {tone_class}">{subtext}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -73,7 +101,7 @@ def render_kpi_card(label: str, value: str, subtext: str = "", value_color: str 
 
 
 def render_note(text: str) -> None:
-    """Render a subtle educational note box."""
+    """Render a calm editorial callout box."""
     st.markdown(f'<div class="cs-note">{text}</div>', unsafe_allow_html=True)
 
 
@@ -132,7 +160,8 @@ def safe_load_metadata_and_models() -> tuple[dict, bool]:
 
 def render_sidebar_filters(df: pd.DataFrame) -> pd.DataFrame:
     """Display interactive sidebar filters and return the filtered DataFrame."""
-    st.sidebar.markdown("### Filters")
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("**Filters**")
 
     contracts = sorted(df["Contract"].dropna().unique().tolist())
     sel_contracts = st.sidebar.multiselect("Contract Type", contracts, default=contracts)
@@ -163,6 +192,6 @@ def render_footer_disclaimer() -> None:
     """Show responsible-use disclaimer at the bottom of dashboard pages."""
     st.divider()
     st.caption(
-        "Educational & portfolio demonstration only (IBM Telco Customer Churn sample dataset). "
-        "Predictions are probabilistic estimates, not guarantees, and observed patterns do not prove causation."
+        "Educational & portfolio demonstration using the public IBM Telco Customer Churn dataset. "
+        "Predictions are probabilistic estimates, not guarantees, and observed associations do not prove causation."
     )

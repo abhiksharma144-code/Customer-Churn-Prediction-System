@@ -120,10 +120,11 @@ def chart_confusion_matrix(cm: list[list[int]], model_name: str) -> go.Figure:
             z=z,
             x=labels,
             y=labels,
-            colorscale=[[0, "#132038"], [1, "#2DD4BF"]],
+            colorscale=[[0, "#F1F5F9"], [0.5, "#BFDBFE"], [1, "#1E3A8A"]],
+            showscale=False,
             text=text,
             texttemplate="%{text}",
-            textfont=dict(size=14, color="#FFFFFF"),
+            textfont=dict(size=13),
             hovertemplate="Actual: %{y}<br>Predicted: %{x}<br>Count: %{z:,}<extra></extra>",
         )
     )
@@ -132,13 +133,13 @@ def chart_confusion_matrix(cm: list[list[int]], model_name: str) -> go.Figure:
         yaxis_title="Actual Label",
         yaxis_autorange="reversed",
     )
-    return apply_plotly_theme(fig, title=f"Confusion Matrix — {model_name}", height=360)
+    return apply_plotly_theme(fig, title=f"Confusion Matrix — {model_name}", height=340)
 
 
 def chart_roc_curves(models_metadata: dict) -> go.Figure:
     """Overlay ROC curves for all evaluated models against a random baseline."""
     fig = go.Figure()
-    palette = [COLORS["accent"], COLORS["accent_blue"], COLORS["warning"]]
+    palette = ["#1E3A8A", "#64748B", "#B91C1C"]
 
     for idx, (name, info) in enumerate(models_metadata.items()):
         roc = info.get("roc_curve")
@@ -151,7 +152,7 @@ def chart_roc_curves(models_metadata: dict) -> go.Figure:
                 y=roc["tpr"],
                 mode="lines",
                 name=f"{name} (AUC = {auc:.3f})",
-                line=dict(color=palette[idx % len(palette)], width=2.5),
+                line=dict(color=palette[idx % len(palette)], width=2.4),
             )
         )
 
@@ -161,16 +162,15 @@ def chart_roc_curves(models_metadata: dict) -> go.Figure:
             x=[0, 1],
             y=[0, 1],
             mode="lines",
-            name="Random Baseline (AUC = 0.500)",
-            line=dict(color=COLORS["text_muted"], width=1.5, dash="dash"),
+            name="Random Baseline (0.500)",
+            line=dict(color="#9CA3AF", width=1.4, dash="dash"),
         )
     )
     fig.update_layout(
         xaxis_title="False Positive Rate",
         yaxis_title="True Positive Rate (Recall)",
-        legend=dict(x=0.45, y=0.08),
     )
-    return apply_plotly_theme(fig, title="ROC Curve Comparison", height=380)
+    return apply_plotly_theme(fig, title="ROC Curve Comparison", height=360)
 
 
 def chart_feature_drivers(drivers: list[dict], model_name: str) -> go.Figure:
@@ -178,8 +178,8 @@ def chart_feature_drivers(drivers: list[dict], model_name: str) -> go.Figure:
     df_drv = pd.DataFrame(drivers).iloc[::-1]
     color_map = {
         "Increases churn risk": COLORS["churn_yes"],
-        "Lowers churn risk": COLORS["churn_no"],
-        "Model split importance": COLORS["accent_blue"],
+        "Lowers churn risk": "#334155",
+        "Model split importance": "#1E3A8A",
     }
     fig = px.bar(
         df_drv,

@@ -104,7 +104,7 @@ if "Logistic Regression" in models and "Random Forest" in models:
         st.markdown(
             f"""
             <div class="cs-card">
-                <span class="cs-badge cs-badge-teal">Selected Model ★</span>
+                <span class="cs-badge cs-badge-green">Selected model</span>
                 <h3 style="margin-top:0.5rem;">Random Forest</h3>
                 <p>Averages 200 decision trees (max depth 10, min leaf 5) to capture non-linear combinations such as short tenure + month-to-month contracts.</p>
                 <p><strong>Confusion Matrix (374 actual churners):</strong> Caught <strong>{rf_cm[1][1]}</strong> churners (Recall {rf_m['recall']:.1%}), missed <strong>{rf_cm[1][0]}</strong>, and raised <strong>{rf_cm[0][1]}</strong> false alarms (Precision {rf_m['precision']:.1%}).</p>

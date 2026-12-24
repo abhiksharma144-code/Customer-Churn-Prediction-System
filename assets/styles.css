@@ -1,153 +1,298 @@
-/* ChurnSense — Modern Dark Navy SaaS Analytics Styling */
+/* ChurnSense — Stripe / Tremor-inspired Light Executive Analytics UI */
 
-/* Tighter, cleaner main content container */
+/* Main layout density & calm off-white canvas */
+.stApp {
+    background-color: #F8F9FB;
+    color: #111827;
+}
+
 .block-container {
-    padding-top: 1.8rem;
-    padding-bottom: 2.5rem;
-    max-width: 1280px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1240px;
 }
 
-/* Subtle sidebar styling */
+/* Clean hairline-bordered white sidebar */
 section[data-testid="stSidebar"] {
-    background-color: #0D1526;
-    border-right: 1px solid #1E2C47;
+    background-color: #FFFFFF;
+    border-right: 1px solid #E5E7EB;
 }
 
-/* Hero / page header block */
-.cs-hero {
-    background: #111A2E;
-    border: 1px solid #22314E;
-    border-left: 4px solid #2DD4BF;
-    border-radius: 12px;
-    padding: 1.5rem 1.8rem;
-    margin-bottom: 1.4rem;
+section[data-testid="stSidebar"] > div {
+    padding-top: 1.25rem;
 }
 
-.cs-hero h1 {
-    margin: 0 0 0.35rem 0;
-    font-size: 1.9rem;
+/* Quieter sidebar nav links */
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
+    border-radius: 6px;
+    padding: 0.42rem 0.65rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #4B5563;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background-color: #F1F5F9;
+    color: #111827;
+    font-weight: 600;
+}
+
+/* Brand mark at top of sidebar */
+.cs-brand {
+    padding: 0 0.25rem 0.85rem 0.25rem;
+    border-bottom: 1px solid #E5E7EB;
+    margin-bottom: 0.85rem;
+}
+
+.cs-brand-name {
+    font-size: 1.15rem;
     font-weight: 700;
-    color: #E6EDF7;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    color: #111827;
+    line-height: 1.2;
 }
 
-.cs-hero p {
+.cs-brand-sub {
+    font-size: 0.76rem;
+    color: #6B7280;
+    margin-top: 0.15rem;
+}
+
+/* Quiet typographic page header (no boxed AI hero banner) */
+.cs-header {
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.cs-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #1E3A8A;
+    margin-bottom: 0.35rem;
+}
+
+.cs-header h1 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.75rem;
+    font-weight: 650;
+    color: #111827;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.cs-header p {
     margin: 0;
-    font-size: 1rem;
-    color: #93A4BE;
+    font-size: 0.94rem;
+    color: #6B7280;
 }
 
-/* KPI Card */
+/* Hairline KPI card with tabular numerals */
 .cs-kpi {
-    background: #111A2E;
-    border: 1px solid #22314E;
-    border-radius: 12px;
-    padding: 1.05rem 1.15rem;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 1.05rem 1.2rem;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
     height: 100%;
 }
 
 .cs-kpi-label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #93A4BE;
-    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6B7280;
+    margin-bottom: 0.45rem;
 }
 
 .cs-kpi-value {
     font-size: 1.65rem;
-    font-weight: 700;
-    color: #E6EDF7;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: #111827;
     line-height: 1.15;
 }
 
 .cs-kpi-sub {
-    font-size: 0.8rem;
-    color: #64748B;
-    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: #6B7280;
+    margin-top: 0.38rem;
 }
 
-/* Clean info / insight card */
+.cs-kpi-sub-alert {
+    color: #B91C1C;
+    font-weight: 500;
+}
+
+.cs-kpi-sub-good {
+    color: #047857;
+    font-weight: 500;
+}
+
+.cs-kpi-sub-warn {
+    color: #B45309;
+    font-weight: 500;
+}
+
+/* Clean white content card */
 .cs-card {
-    background: #111A2E;
-    border: 1px solid #22314E;
-    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
     padding: 1.2rem 1.35rem;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
     margin-bottom: 1rem;
 }
 
 .cs-card h3 {
     margin: 0 0 0.4rem 0;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    color: #E6EDF7;
+    color: #111827;
 }
 
 .cs-card p {
     margin: 0 0 0.45rem 0;
-    font-size: 0.92rem;
-    color: #CBD5E1;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.55;
 }
 
+.cs-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Subtle status pill (restrained, Stripe-style) */
 .cs-badge {
     display: inline-block;
-    padding: 0.22rem 0.65rem;
+    padding: 0.18rem 0.6rem;
     border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-size: 0.74rem;
+    font-weight: 500;
     margin-right: 0.4rem;
-}
-
-.cs-badge-teal {
-    background: rgba(45, 212, 191, 0.14);
-    color: #2DD4BF;
-    border: 1px solid rgba(45, 212, 191, 0.35);
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #374151;
 }
 
 .cs-badge-blue {
-    background: rgba(56, 189, 248, 0.14);
-    color: #38BDF8;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-}
-
-.cs-badge-amber {
-    background: rgba(251, 191, 36, 0.14);
-    color: #FBBF24;
-    border: 1px solid rgba(251, 191, 36, 0.35);
-}
-
-.cs-badge-red {
-    background: rgba(248, 113, 113, 0.14);
-    color: #F87171;
-    border: 1px solid rgba(248, 113, 113, 0.35);
+    background: #EFF6FF;
+    color: #1E3A8A;
+    border-color: #BFDBFE;
 }
 
 .cs-badge-green {
-    background: rgba(52, 211, 153, 0.14);
-    color: #34D399;
-    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: #ECFDF5;
+    color: #065F46;
+    border-color: #A7F3D0;
 }
 
-/* Muted section caption / educational note */
+.cs-badge-amber {
+    background: #FFFBEB;
+    color: #92400E;
+    border-color: #FDE68A;
+}
+
+.cs-badge-red {
+    background: #FEF2F2;
+    color: #991B1B;
+    border-color: #FECACA;
+}
+
+/* Subtle editorial callout */
 .cs-note {
-    background: rgba(56, 189, 248, 0.07);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 8px;
-    padding: 0.75rem 1rem;
-    font-size: 0.87rem;
-    color: #CBD5E1;
-    margin: 0.6rem 0 1rem 0;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-left: 3px solid #1E3A8A;
+    border-radius: 6px;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.85rem;
+    color: #374151;
+    line-height: 1.5;
+    margin: 0.5rem 0 1.15rem 0;
 }
 
 .cs-suggestion {
-    background: rgba(45, 212, 191, 0.07);
-    border-left: 3px solid #2DD4BF;
-    border-radius: 4px;
-    padding: 0.6rem 0.9rem;
-    font-size: 0.88rem;
-    color: #D5E4F3;
-    margin-top: 0.55rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.85rem;
+    color: #334155;
+    margin-top: 0.65rem;
+    line-height: 1.5;
+}
+
+/* Crisp chart containers */
+div[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 0.6rem 0.65rem 0.2rem 0.65rem;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+}
+
+/* Refined heading hierarchy */
+h2, h3 {
+    color: #111827 !important;
+    letter-spacing: -0.02em;
+    font-weight: 600 !important;
+}
+
+h3 {
+    font-size: 1.08rem !important;
+    margin-top: 1.25rem !important;
+}
+
+/* Quiet Streamlit form container */
+div[data-testid="stForm"] {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 1.35rem 1.4rem;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+}
+
+/* Subtle primary button */
+button[kind="primary"] {
+    background-color: #1E3A8A !important;
+    border-color: #1E3A8A !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+}
+
+button[kind="primary"]:hover {
+    background-color: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+}
+
+/* Clean dataframe borders */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Hide Streamlit top deploy noise slightly while keeping menu usable */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] {
+    background: rgba(248, 249, 251, 0.85);
+}
+
+/* Summary rows on Home & Overview */
+.cs-summary-row {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #F3F4F6;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+.cs-summary-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }

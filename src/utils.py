@@ -57,19 +57,20 @@ MAX_UPLOAD_SIZE_MB = 10
 DEFAULT_LOW_RISK_MAX = 0.35
 DEFAULT_MEDIUM_RISK_MAX = 0.65
 
-# Visual design palette (dark navy / charcoal + restrained teal/blue accent)
+# Visual design palette (Stripe / Tremor-inspired light executive analytics)
 COLORS = {
-    "bg_primary": "#0B1220",
-    "bg_card": "#111A2E",
-    "bg_sidebar": "#0D1526",
-    "border": "#22314E",
-    "text_primary": "#E6EDF7",
-    "text_muted": "#93A4BE",
-    "accent": "#2DD4BF",       # Teal
-    "accent_blue": "#38BDF8",  # Sky blue
-    "churn_yes": "#F87171",    # Soft coral-red for churn risk
-    "churn_no": "#34D399",     # Soft emerald for retained
-    "warning": "#FBBF24",      # Amber for medium risk
+    "bg_primary": "#F8F9FB",
+    "bg_card": "#FFFFFF",
+    "bg_sidebar": "#FFFFFF",
+    "border": "#E5E7EB",
+    "text_primary": "#111827",
+    "text_muted": "#6B7280",
+    "accent": "#1E3A8A",       # Restrained deep slate-blue
+    "accent_blue": "#3B82F6",  # Muted steel blue (secondary series)
+    "churn_yes": "#B91C1C",    # Muted brick red (alert / churn only)
+    "churn_no": "#047857",     # Muted forest green (retained)
+    "warning": "#B45309",      # Muted amber (medium risk)
+    "neutral_bar": "#64748B",  # Slate neutral
 }
 
 # Allowed categories for the single-customer form and schema validation
@@ -123,34 +124,53 @@ def risk_color(risk_label: str) -> str:
     return mapping.get(risk_label, COLORS["text_muted"])
 
 
-def apply_plotly_theme(fig, title: str | None = None, height: int = 380):
-    """Apply the ChurnSense dark-navy visual style to any Plotly figure."""
+def apply_plotly_theme(fig, title: str | None = None, height: int = 360):
+    """Apply the clean light executive Plotly theme matching Stripe / Tremor styling."""
     layout_kwargs = dict(
-        template="plotly_dark",
+        template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(17,26,46,0.65)",
-        font=dict(color=COLORS["text_primary"], family="Inter, Segoe UI, sans-serif", size=12),
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            color=COLORS["text_primary"],
+            family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+            size=12,
+        ),
         height=height,
-        margin=dict(l=40, r=24, t=52 if title else 28, b=44),
+        margin=dict(l=38, r=20, t=48 if title else 24, b=40),
         legend=dict(
             bgcolor="rgba(0,0,0,0)",
             bordercolor="rgba(0,0,0,0)",
-            font=dict(color=COLORS["text_muted"]),
+            font=dict(color=COLORS["text_muted"], size=11),
+            orientation="h",
+            yanchor="bottom",
+            y=1.01,
+            xanchor="right",
+            x=1.0,
         ),
         hoverlabel=dict(
-            bgcolor="#16213A",
-            bordercolor=COLORS["border"],
-            font=dict(color=COLORS["text_primary"]),
+            bgcolor="#111827",
+            bordercolor="#111827",
+            font=dict(color="#F9FAFB", size=12),
         ),
     )
     if title:
         layout_kwargs["title"] = dict(
             text=title,
-            font=dict(size=15, color=COLORS["text_primary"]),
+            font=dict(size=14, color=COLORS["text_primary"], weight=600),
             x=0.0,
             xanchor="left",
         )
     fig.update_layout(**layout_kwargs)
-    fig.update_xaxes(gridcolor="rgba(147,164,190,0.12)", zerolinecolor="rgba(147,164,190,0.2)")
-    fig.update_yaxes(gridcolor="rgba(147,164,190,0.12)", zerolinecolor="rgba(147,164,190,0.2)")
+    fig.update_xaxes(
+        showgrid=False,
+        linecolor=COLORS["border"],
+        tickfont=dict(color=COLORS["text_muted"], size=11),
+        title_font=dict(color=COLORS["text_muted"], size=11),
+    )
+    fig.update_yaxes(
+        gridcolor="#F1F5F9",
+        zerolinecolor=COLORS["border"],
+        tickfont=dict(color=COLORS["text_muted"], size=11),
+        title_font=dict(color=COLORS["text_muted"], size=11),
+    )
     return fig

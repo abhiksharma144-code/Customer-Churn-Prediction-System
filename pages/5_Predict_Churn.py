@@ -170,20 +170,22 @@ with tab_single:
             go.Indicator(
                 mode="gauge+number",
                 value=prob * 100,
-                number={"suffix": "%", "font": {"color": r_color, "size": 36}},
+                number={"suffix": "%", "font": {"color": "#111827", "size": 34}},
                 gauge={
                     "axis": {"range": [0, 100], "tickcolor": COLORS["text_muted"]},
                     "bar": {"color": r_color},
-                    "bgcolor": "#16213A",
+                    "bgcolor": "#F1F5F9",
+                    "borderwidth": 1,
+                    "bordercolor": "#E5E7EB",
                     "steps": [
-                        {"range": [0, low_max * 100], "color": "rgba(52,211,153,0.18)"},
-                        {"range": [low_max * 100, medium_max * 100], "color": "rgba(251,191,36,0.18)"},
-                        {"range": [medium_max * 100, 100], "color": "rgba(248,113,113,0.18)"},
+                        {"range": [0, low_max * 100], "color": "rgba(4,120,87,0.12)"},
+                        {"range": [low_max * 100, medium_max * 100], "color": "rgba(180,83,9,0.12)"},
+                        {"range": [medium_max * 100, 100], "color": "rgba(185,28,28,0.14)"},
                     ],
                 },
             )
         )
-        st.plotly_chart(apply_plotly_theme(fig, title="Estimated Churn Probability Gauge", height=270), use_container_width=True)
+        st.plotly_chart(apply_plotly_theme(fig, title="Estimated Churn Probability", height=260), use_container_width=True)
 
         # Plain-language factor breakdown
         if result["top_factors"]:

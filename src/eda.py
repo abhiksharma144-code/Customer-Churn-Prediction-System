@@ -187,9 +187,9 @@ def chart_churn_count(df: pd.DataFrame) -> go.Figure:
         y="Count",
         color="Churn",
         text="Text",
-        color_discrete_map={"No": COLORS["churn_no"], "Yes": COLORS["churn_yes"]},
+        color_discrete_map={"No": "#334155", "Yes": COLORS["churn_yes"]},
     )
-    fig.update_traces(textposition="outside", cliponaxis=False)
+    fig.update_traces(textposition="outside", cliponaxis=False, width=0.52)
     fig.update_layout(showlegend=False, xaxis_title="", yaxis_title="Customers")
     return apply_plotly_theme(fig, title="Churn vs. Retained Customers")
 
@@ -216,7 +216,7 @@ def chart_churn_rate_bar(
             text="Text",
             custom_data=["customers", "churned"],
             color="churn_rate",
-            color_continuous_scale=["#34D399", "#FBBF24", "#F87171"],
+            color_continuous_scale=["#CBD5E1", "#64748B", "#B91C1C"],
         )
         fig.update_traces(
             textposition="outside",
@@ -239,7 +239,7 @@ def chart_churn_rate_bar(
             text="Text",
             custom_data=["customers", "churned"],
             color="churn_rate",
-            color_continuous_scale=["#34D399", "#FBBF24", "#F87171"],
+            color_continuous_scale=["#CBD5E1", "#64748B", "#B91C1C"],
         )
         fig.update_traces(
             textposition="outside",
@@ -272,8 +272,8 @@ def chart_distribution(
         color=TARGET_COLUMN,
         nbins=nbins,
         barmode="overlay",
-        opacity=0.65,
-        color_discrete_map={"No": COLORS["churn_no"], "Yes": COLORS["churn_yes"]},
+        opacity=0.62,
+        color_discrete_map={"No": "#64748B", "Yes": COLORS["churn_yes"]},
         labels={TARGET_COLUMN: "Churn", column: x_label},
     )
     fig.update_layout(xaxis_title=x_label, yaxis_title="Customers")
@@ -289,7 +289,7 @@ def chart_monthly_charges_box(df: pd.DataFrame) -> go.Figure:
         x="Status",
         y="MonthlyCharges",
         color=TARGET_COLUMN,
-        color_discrete_map={"No": COLORS["churn_no"], "Yes": COLORS["churn_yes"]},
+        color_discrete_map={"No": "#475569", "Yes": COLORS["churn_yes"]},
         points="outliers",
     )
     fig.update_layout(showlegend=False, xaxis_title="", yaxis_title="Monthly Charges ($)")
@@ -313,9 +313,10 @@ def chart_correlation_heatmap(df: pd.DataFrame) -> go.Figure:
             y=list(corr.index),
             zmin=-1,
             zmax=1,
-            colorscale="RdBu_r",
+            colorscale=[[0.0, "#1E3A8A"], [0.5, "#F8FAFC"], [1.0, "#B91C1C"]],
             text=corr.round(2).values,
             texttemplate="%{text}",
+            textfont=dict(size=12),
             hovertemplate="%{y} vs %{x}: r = %{z:.2f}<extra></extra>",
         )
     )
