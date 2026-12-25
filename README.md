@@ -6,11 +6,28 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.69-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Plotly](https://img.shields.io/badge/Plotly-6.9-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2DD4BF.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1E3A8A.svg)](LICENSE)
+[![Deploy on Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=abhiksharma144-code/Customer-Churn-Prediction-System&branch=main&mainModule=app.py)
 
 **ChurnSense** is an end-to-end **Data Science & Machine Learning web application** that analyzes historical telecom customer churn, compares classification models using a leakage-free Scikit-learn pipeline, and delivers single-customer and batch CSV churn-risk predictions through a clean, Stripe/Tremor-inspired light executive analytics dashboard.
 
 > **Disclaimer:** Built for **educational and portfolio demonstration** using the public **IBM Telco Customer Churn** sample dataset. Predictions are probabilistic estimates (not guarantees), and observed correlations do **not** prove causation.
+
+---
+
+## Launch on Streamlit Community Cloud
+
+> **Live App Status:** Ready for one-click deployment on Streamlit Community Cloud (**not yet publicly deployed** — once deployed, paste your `https://<your-app>.streamlit.app` URL here).
+
+- **One-Click Deploy Link:** [Deploy ChurnSense on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=abhiksharma144-code/Customer-Churn-Prediction-System&branch=main&mainModule=app.py)
+- **Streamlit Cloud Console:** [https://share.streamlit.io](https://share.streamlit.io)
+
+Quick 3-step launch:
+1. Click the **Deploy ChurnSense on Streamlit Community Cloud** link above and sign in with GitHub.
+2. Confirm **Repository:** `abhiksharma144-code/Customer-Churn-Prediction-System`, **Branch:** `main`, **Main file path:** `app.py` (select **Python 3.11** under *Advanced settings*).
+3. Click **Deploy!** — on first load, `src/bootstrap.py` automatically downloads the public IBM CSV and trains both models once (~3.4s).
+
+*(See the full [Deployment Guide](#deployment-guide--streamlit-community-cloud) below for verification steps and troubleshooting.)*
 
 ---
 
@@ -166,8 +183,8 @@ Customer Churn Prediction System/
 
 ```powershell
 # 1. Clone the repository and enter the folder
-git clone <your-repo-url>
-cd "Customer Churn Prediction System"
+git clone https://github.com/abhiksharma144-code/Customer-Churn-Prediction-System.git
+cd Customer-Churn-Prediction-System
 
 # 2. Create and activate a Python 3.11 virtual environment
 py -3.11 -m venv .venv
@@ -201,7 +218,7 @@ streamlit run app.py
 
 ## Deployment Guide — Streamlit Community Cloud
 
-> **Deployment status:** Prepared and verified locally for deployment (**not yet deployed**).
+> **Deployment status:** Prepared and verified locally for deployment (**not yet publicly deployed**).
 
 ChurnSense includes a built-in **first-start setup (`src/bootstrap.py`)** designed for clean cloud containers:
 - On first startup, if `data/Telco-Customer-Churn.csv` is missing, the app downloads and validates it atomically from the official IBM Apache-2.0 URL.
@@ -210,20 +227,25 @@ ChurnSense includes a built-in **first-start setup (`src/bootstrap.py`)** design
 - Both `data/*.csv` and generated `models/*.joblib` / `models/*.json` remain excluded from Git via `.gitignore`.
 
 ### Step-by-step deployment
-1. Push your latest commits to GitHub:
-   ```powershell
-   git push origin main
-   ```
-2. Open [share.streamlit.io](https://share.streamlit.io) and sign in with your GitHub account.
-3. Click **Create app** (or **New app**) and choose **Deploy a public app from GitHub**.
-4. Configure the deployment settings:
-   - **Repository:** `abhiksharma144-code/Customer-Churn-Prediction-System`
-   - **Branch:** `main`
-   - **Main file path:** `app.py`
-   - **Advanced settings → Python version:** `3.11` (recommended; matches local development)
-5. Click **Deploy!**
-6. On the very first load, wait a few seconds while ChurnSense downloads the public CSV and trains the models once.
-7. Verify all pages (`Home`, `Overview`, `Exploratory Analysis`, `Customer Explorer`, `Model Performance`, `Predict Churn`, `Insights & Actions`) including single-customer and batch CSV predictions.
+1. Open the 1-click deploy link: [Deploy ChurnSense on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=abhiksharma144-code/Customer-Churn-Prediction-System&branch=main&mainModule=app.py) — or go to [https://share.streamlit.io](https://share.streamlit.io), sign in with GitHub, and click **Create app → Deploy a public app from GitHub**.
+2. Confirm these exact settings:
+
+   | Setting | Value |
+   |---|---|
+   | **Repository** | `abhiksharma144-code/Customer-Churn-Prediction-System` |
+   | **Branch** | `main` |
+   | **Main file path** | `app.py` |
+   | **Python version** *(Advanced settings)* | `3.11` |
+
+3. Click **Deploy!**
+4. On the very first load, wait a few seconds while ChurnSense downloads the public IBM CSV and trains the models once.
+5. Verify all pages (`Home`, `Overview`, `Exploratory Analysis`, `Customer Explorer`, `Model Performance`, `Predict Churn`, `Insights & Actions`) including single-customer and batch CSV predictions.
+6. Replace the placeholder note at the top of this `README.md` with your live `https://<your-app>.streamlit.app` URL.
+
+### Quick Troubleshooting
+- **First load takes a few seconds:** Normal — dataset download and model training happen once per cold container startup.
+- **Transient download error:** Refresh the page; failed attempts are not cached and will retry cleanly.
+- **Dependency issues on Cloud:** Confirm Python version is set to **3.11** under *Advanced settings*.
 
 ---
 
