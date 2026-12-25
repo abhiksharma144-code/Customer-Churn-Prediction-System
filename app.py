@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from src.bootstrap import all_model_artifacts_exist, dataset_exists, ensure_project_ready
 from src.ui import inject_theme, render_sidebar_brand
 
 st.set_page_config(
@@ -14,6 +15,29 @@ st.session_state["_cs_page_config_done"] = True
 
 inject_theme()
 render_sidebar_brand()
+
+
+@st.cache_resource(show_spinner=False)
+def _run_first_start_setup() -> dict:
+    """Run first-start dataset download and model training at most once per server process."""
+    return ensure_project_ready()
+
+
+# Show a spinner only when files are actually missing (never on normal reruns)
+if not dataset_exists() or not all_model_artifacts_exist():
+    try:
+        with st.spinner("Preparing ChurnSense for first use (downloading dataset and training models)..."):
+            _run_first_start_setup()
+    except Exception as exc:
+        st.error(f"First-start setup failed: {exc}")
+        st.info(
+            "Refresh the page to retry. If running locally, you can also download the dataset "
+            "using the command in `data/README.md` and run `python -m src.train`."
+        )
+        st.stop()
+else:
+    # Ensure resource cache reflects ready state without triggering downloads/training
+    _run_first_start_setup()
 
 pages = {
     "Analytics": [
