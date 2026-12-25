@@ -118,7 +118,7 @@ Both models consistently highlight tenure, billing totals/charges, contract flex
 - **Data & Math:** Pandas, NumPy
 - **Visualization:** Plotly Express & Plotly Graph Objects
 - **Machine Learning:** Scikit-learn (`Pipeline`, `ColumnTransformer`, `SimpleImputer`, `StandardScaler`, `OneHotEncoder`, `LogisticRegression`, `RandomForestClassifier`), Joblib
-- **Quality & Testing:** Pytest (`9` automated unit tests), Git
+- **Quality & Testing:** Pytest (`13` automated unit tests), Git
 
 ---
 
@@ -136,6 +136,7 @@ Customer Churn Prediction System/
 │   ├── 5_Predict_Churn.py
 │   └── 6_Insights.py
 ├── src/
+│   ├── bootstrap.py            # First-start dataset download & model training setup
 │   ├── data_loader.py            # CSV loading, cleaning & upload validation
 │   ├── eda.py                    # KPIs, insights & 9 Plotly chart builders
 │   ├── evaluate.py               # Metrics, ROC, confusion matrix & feature drivers
@@ -151,6 +152,7 @@ Customer Churn Prediction System/
 ├── data/README.md                # IBM dataset source & download instructions
 ├── models/.gitkeep               # Trained .joblib & metadata generated here
 ├── tests/
+│   ├── test_bootstrap.py
 │   ├── test_preprocessing.py
 │   └── test_predictions.py
 ├── requirements.txt
@@ -170,26 +172,21 @@ cd "Customer Churn Prediction System"
 # 2. Create and activate a Python 3.11 virtual environment
 py -3.11 -m venv .venv
 .venv\Scripts\activate
+# (If PowerShell blocks Activate.ps1, run executables directly via .\.venv\Scripts\...)
 
 # 3. Install dependencies
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 
-# 4. Download the public IBM Telco Customer Churn CSV (Apache 2.0)
-curl.exe -fsSL -o data/Telco-Customer-Churn.csv "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
-
-# 5. (Optional) Inspect raw dataset quality
-python src/inspect_data.py
-
-# 6. Train and evaluate both models (generates models/*.joblib & model_metadata.json)
-python -m src.train
-
-# 7. Run automated tests
+# 4. Run automated tests
 pytest -v
 
-# 8. Launch ChurnSense
+# 5. Launch ChurnSense (downloads dataset & trains models automatically on first start)
 streamlit run app.py
+# (Or without activation: .\.venv\Scripts\streamlit.exe run app.py)
 ```
+
+*(You can also run `python src/inspect_data.py` or `python -m src.train` manually at any time.)*
 
 ---
 
@@ -204,15 +201,29 @@ streamlit run app.py
 
 ## Deployment Guide — Streamlit Community Cloud
 
-> **Deployment status:** Ready to deploy (**not yet deployed**). Follow the steps below once pushed to GitHub.
+> **Deployment status:** Prepared and verified locally for deployment (**not yet deployed**).
 
-1. Push this repository to GitHub (confirm `.venv/`, `data/*.csv`, and any secrets are ignored).
-2. Because `data/*.csv` and `models/*.joblib` are `.gitignore`d by default, before deploying on Streamlit Community Cloud choose **one** approach:
-   - **Option A (Recommended):** Add a small setup step on app startup that downloads the public Apache-2.0 CSV into `data/` (if missing) and runs `train_and_save_models()` (if `models/` artifacts are missing — training takes ~1 second).
-   - **Option B:** Force-add only the small `models/*.joblib` and `models/model_metadata.json` artifacts so the app starts instantly without retraining.
-3. Visit [share.streamlit.io](https://share.streamlit.io), sign in with GitHub, and click **New app**.
-4. Select your repository, branch `main`, and main file path `app.py`.
-5. Click **Deploy** and verify all 6 pages load, including single and batch CSV predictions.
+ChurnSense includes a built-in **first-start setup (`src/bootstrap.py`)** designed for clean cloud containers:
+- On first startup, if `data/Telco-Customer-Churn.csv` is missing, the app downloads and validates it atomically from the official IBM Apache-2.0 URL.
+- If any trained model file in `models/` is missing, the app trains Logistic Regression and Random Forest automatically using `src/train.py` (~3.4 seconds end-to-end).
+- Setup runs through `@st.cache_resource` with a thread lock, so normal reruns never re-download or retrain.
+- Both `data/*.csv` and generated `models/*.joblib` / `models/*.json` remain excluded from Git via `.gitignore`.
+
+### Step-by-step deployment
+1. Push your latest commits to GitHub:
+   ```powershell
+   git push origin main
+   ```
+2. Open [share.streamlit.io](https://share.streamlit.io) and sign in with your GitHub account.
+3. Click **Create app** (or **New app**) and choose **Deploy a public app from GitHub**.
+4. Configure the deployment settings:
+   - **Repository:** `abhiksharma144-code/Customer-Churn-Prediction-System`
+   - **Branch:** `main`
+   - **Main file path:** `app.py`
+   - **Advanced settings → Python version:** `3.11` (recommended; matches local development)
+5. Click **Deploy!**
+6. On the very first load, wait a few seconds while ChurnSense downloads the public CSV and trains the models once.
+7. Verify all pages (`Home`, `Overview`, `Exploratory Analysis`, `Customer Explorer`, `Model Performance`, `Predict Churn`, `Insights & Actions`) including single-customer and batch CSV predictions.
 
 ---
 
@@ -237,4 +248,4 @@ streamlit run app.py
 **Customer Churn Prediction System (ChurnSense) | Python, Pandas, Scikit-learn, Streamlit, Plotly**
 - Built an end-to-end multipage churn analytics dashboard over **7,043** IBM Telco records featuring dynamic KPIs, filterable customer exploration, and **9** interactive Plotly visualizations.
 - Engineered a leakage-free Scikit-learn `ColumnTransformer` pipeline and evaluated **Logistic Regression** (ROC-AUC `0.8419`, F1 `0.6040`, Recall `0.5588`) vs. **Random Forest** (ROC-AUC `0.8428`, Precision `0.6690`) on a stratified 80/20 test set.
-- Implemented single-customer and batch CSV prediction workflows with schema validation, configurable risk thresholds, factor-level explanations, and downloadable CSV outputs, backed by **9** passing Pytest unit tests.
+- Implemented single-customer and batch CSV prediction workflows with schema validation, configurable risk thresholds, factor-level explanations, and downloadable CSV outputs, backed by **13** passing Pytest unit tests.
