@@ -17,13 +17,13 @@
 
 ## Launch on Streamlit Community Cloud
 
-> **Live App Status:** Ready for one-click deployment on Streamlit Community Cloud (**not yet publicly deployed** — once deployed, paste your `https://<your-app>.streamlit.app` URL here).
+> **Status:** Ready to run on Streamlit Community Cloud (not yet publicly hosted).
 
-- **One-Click Deploy Link:** [Deploy ChurnSense on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=abhiksharma144-code/Customer-Churn-Prediction-System&branch=main&mainModule=app.py)
-- **Streamlit Cloud Console:** [https://share.streamlit.io](https://share.streamlit.io)
+- **One-Click Deploy:** https://share.streamlit.io/deploy?repository=abhiksharma144-code/Customer-Churn-Prediction-System&branch=main&mainModule=app.py
+- **Streamlit Cloud Console:** https://share.streamlit.io
 
-Quick 3-step launch:
-1. Click the **Deploy ChurnSense on Streamlit Community Cloud** link above and sign in with GitHub.
+**Quick 3-step launch:**
+1. Open the one-click deploy link above and sign in with GitHub.
 2. Confirm **Repository:** `abhiksharma144-code/Customer-Churn-Prediction-System`, **Branch:** `main`, **Main file path:** `app.py` (select **Python 3.11** under *Advanced settings*).
 3. Click **Deploy!** — on first load, `src/bootstrap.py` automatically downloads the public IBM CSV and trains both models once (~3.4s).
 
@@ -63,7 +63,7 @@ Acquiring a new subscription customer typically costs more than retaining an exi
 
 | Page | Highlights |
 |---|---|
-| **Home (`app.py`)** | Live dataset/model readiness badges, headline KPIs, and navigation guide |
+| **Home (`pages/0_Home.py`)** | Live dataset/model readiness badges, headline KPIs, module guide, and model snapshot (`app.py` handles routing & first-start setup) |
 | **1. Overview** | 5 dynamic KPI cards + auto-generated plain-language summary responding live to sidebar filters |
 | **2. EDA** | 9 interactive Plotly charts (churn balance, contract, tenure group, internet service, payment method, monthly charges & tenure histograms, charges box plot, correlation heatmap) with correlation ≠ causation guidance |
 | **3. Customer Explorer** | Filterable customer table, `customerID` search, column toggle, and CSV export |
@@ -144,8 +144,9 @@ Both models consistently highlight tenure, billing totals/charges, contract flex
 ```text
 Customer Churn Prediction System/
 ├── .streamlit/config.toml        # Light executive theme & 10 MB upload limit
-├── app.py                        # Home dashboard entry point
+├── app.py                        # Router (st.navigation) & first-start setup
 ├── pages/
+│   ├── 0_Home.py
 │   ├── 1_Overview.py
 │   ├── 2_EDA.py
 │   ├── 3_Customer_Explorer.py
@@ -153,7 +154,7 @@ Customer Churn Prediction System/
 │   ├── 5_Predict_Churn.py
 │   └── 6_Insights.py
 ├── src/
-│   ├── bootstrap.py            # First-start dataset download & model training setup
+│   ├── bootstrap.py              # First-start dataset download & model training setup
 │   ├── data_loader.py            # CSV loading, cleaning & upload validation
 │   ├── eda.py                    # KPIs, insights & 9 Plotly chart builders
 │   ├── evaluate.py               # Metrics, ROC, confusion matrix & feature drivers
@@ -174,6 +175,7 @@ Customer Churn Prediction System/
 │   └── test_predictions.py
 ├── requirements.txt
 ├── LICENSE
+├── ChurnSense_Complete_Handoff.md
 └── README.md
 ```
 
@@ -227,7 +229,7 @@ ChurnSense includes a built-in **first-start setup (`src/bootstrap.py`)** design
 - Both `data/*.csv` and generated `models/*.joblib` / `models/*.json` remain excluded from Git via `.gitignore`.
 
 ### Step-by-step deployment
-1. Open the 1-click deploy link: [Deploy ChurnSense on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=abhiksharma144-code/Customer-Churn-Prediction-System&branch=main&mainModule=app.py) — or go to [https://share.streamlit.io](https://share.streamlit.io), sign in with GitHub, and click **Create app → Deploy a public app from GitHub**.
+1. Open the one-click deploy link: https://share.streamlit.io/deploy?repository=abhiksharma144-code/Customer-Churn-Prediction-System&branch=main&mainModule=app.py — or go to https://share.streamlit.io, sign in with GitHub, and click **Create app → Deploy a public app from GitHub**.
 2. Confirm these exact settings:
 
    | Setting | Value |
@@ -240,7 +242,6 @@ ChurnSense includes a built-in **first-start setup (`src/bootstrap.py`)** design
 3. Click **Deploy!**
 4. On the very first load, wait a few seconds while ChurnSense downloads the public IBM CSV and trains the models once.
 5. Verify all pages (`Home`, `Overview`, `Exploratory Analysis`, `Customer Explorer`, `Model Performance`, `Predict Churn`, `Insights & Actions`) including single-customer and batch CSV predictions.
-6. Replace the placeholder note at the top of this `README.md` with your live `https://<your-app>.streamlit.app` URL.
 
 ### Quick Troubleshooting
 - **First load takes a few seconds:** Normal — dataset download and model training happen once per cold container startup.
